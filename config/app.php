@@ -1,9 +1,4 @@
 <?php
-/**
- * Application Core Configuration
- * SIPADJA - Sistem Informasi Pengelolaan Administrasi Pengajaran dan Jabatan Akademik Dosen
- */
-
 date_default_timezone_set('Asia/Jakarta');
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -15,7 +10,6 @@ define('APP_FULL_NAME', 'Sistem Informasi Pengelolaan Administrasi Pengajaran da
 define('APP_SHORT_NAME', 'SIPADJA');
 define('APP_VERSION', '1.0.0');
 
-// Base URL Auto-detection
 if (!defined('BASE_URL')) {
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['SERVER_PORT'] ?? 80) == 443) ? "https://" : "http://";
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
