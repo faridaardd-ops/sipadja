@@ -56,7 +56,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-    <!-- Tahun Akademik -->
     <div class="card">
         <div class="card-header">
             <div>
@@ -92,8 +91,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
             </div>
         </div>
     </div>
-
-    <!-- Kurikulum -->
+    
     <div class="card">
         <div class="card-header">
             <div>
@@ -129,7 +127,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Semester -->
 <div class="card">
     <div class="card-header">
         <div>
@@ -157,7 +154,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modals -->
 <div class="modal-backdrop" id="modalTahun">
     <div class="modal-dialog">
         <div class="modal-header">
