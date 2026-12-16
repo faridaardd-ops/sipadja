@@ -34,12 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute(['j' => $idJenis, 'n' => $targetNidn, 'jd' => $judul, 'nf' => $namaFile, 'pf' => $pathFile, 'v' => $versi]);
         $dokId = $db->lastInsertId();
 
-        // Buat antrean verifikasi otomatis (assign ke Kaprodi aktif atau user saat ini)
         $kapUid = $db->query("SELECT d.id_pengguna FROM kaprodi kp JOIN dosen d ON kp.nidn = d.nidn WHERE kp.status_aktif = 'aktif' LIMIT 1")->fetchColumn() ?: $_SESSION['user_id'];
         $db->prepare("INSERT INTO verifikasi_bukti (id_dokumen, id_pengguna, status_verif, catatan_verifikator) VALUES (:d, :u, 'Menunggu', 'Menunggu pemeriksaan Kaprodi.')")
            ->execute(['d' => $dokId, 'u' => $kapUid]);
 
-        // Jika langsung dipetakan ke butir pelaporan
         if (!empty($_POST['id_butir'])) {
             $idRekap = !empty($_POST['id_rekap']) ? (int)$_POST['id_rekap'] : null;
             $db->prepare("INSERT INTO dipetakan_ke (id_dokumen, id_butir, id_rekap, tgl_pemetaan) VALUES (:d, :b, :r, CURDATE())")
@@ -127,7 +125,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modal Unggah -->
 <div class="modal-backdrop" id="modalUnggah">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Unggah Dokumen Bukti</h3><button type="button" class="modal-close" onclick="closeModal('modalUnggah')">&times;</button></div>
         <form method="POST" enctype="multipart/form-data"><input type="hidden" name="action" value="unggah_dokumen">
@@ -150,8 +147,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
         </form>
     </div>
 </div>
-
-<!-- Modal Petakan -->
+                        
 <div class="modal-backdrop" id="modalPetakan">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Petakan Dokumen ke Butir Pelaporan</h3><button type="button" class="modal-close" onclick="closeModal('modalPetakan')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="petakan_butir">
