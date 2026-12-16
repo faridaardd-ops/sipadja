@@ -1,8 +1,3 @@
-/* ==========================================================================
-   SISTEM INFORMASI PERPUSTAKAAN - MODERN SAAS ADMIN STYLESHEET
-   Colors: Primary Blue (#2563EB) & Secondary Pink (#EC4899)
-   ========================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
@@ -30,11 +25,9 @@
   --border-color: #E2E8F0;
   --border-light: #F1F5F9;
 
-  /* Typography */
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: 'Poppins', var(--font-main);
 
-  /* Radius & Shadows */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -48,16 +41,12 @@
   --shadow-pink: 0 10px 20px -5px rgba(236, 72, 153, 0.25);
   --shadow-blue: 0 10px 20px -5px rgba(37, 99, 235, 0.25);
 
-  /* Dimensions */
   --sidebar-width: 270px;
   --sidebar-collapsed-width: 80px;
   --navbar-height: 72px;
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ==========================================================================
-   RESET & BASE STYLES
-   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -101,16 +90,12 @@ input, button, select, textarea {
   font-size: inherit;
 }
 
-/* ==========================================================================
-   LAYOUT STRUCTURE
-   ========================================================================== */
 .app-wrapper {
   display: flex;
   min-height: 100vh;
   width: 100%;
 }
 
-/* SIDEBAR */
 .app-sidebar {
   width: var(--sidebar-width);
   background: linear-gradient(180deg, var(--dark-navy) 0%, #0F172A 100%);
@@ -201,7 +186,6 @@ input, button, select, textarea {
   color: var(--white);
 }
 
-/* SIDEBAR NAVIGATION */
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;
@@ -269,7 +253,6 @@ input, button, select, textarea {
   color: #60A5FA;
 }
 
-/* Active menu state (Requirement: Menu aktif memiliki background Primary Blue) */
 .nav-link.active {
   background: var(--primary-blue) !important;
   color: var(--white) !important;
@@ -301,7 +284,6 @@ input, button, select, textarea {
   font-weight: 600;
 }
 
-/* SIDEBAR FOOTER USER CARD */
 .sidebar-footer {
   padding: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -356,7 +338,6 @@ input, button, select, textarea {
   display: inline-block;
 }
 
-/* MAIN CONTENT WRAPPER */
 .app-main {
   flex: 1;
   margin-left: var(--sidebar-width);
@@ -367,7 +348,6 @@ input, button, select, textarea {
   width: calc(100% - var(--sidebar-width));
 }
 
-/* TOP NAVBAR (Clean White Design) */
 .app-navbar {
   height: var(--navbar-height);
   background-color: var(--white);
@@ -534,7 +514,6 @@ input, button, select, textarea {
   color: var(--text-dark);
 }
 
-/* CONTENT CONTAINER */
 .app-content {
   flex: 1;
   padding: 28px;
@@ -552,9 +531,6 @@ input, button, select, textarea {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   CARDS & STATS
-   ========================================================================== */
 .card {
   background: var(--white);
   border-radius: var(--radius-lg);
@@ -610,7 +586,6 @@ input, button, select, textarea {
   border-bottom-right-radius: var(--radius-lg);
 }
 
-/* STATISTIC CARDS (Modern SaaS Style with subtle gradient & pink accents) */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -721,9 +696,6 @@ input, button, select, textarea {
   pointer-events: none;
 }
 
-/* ==========================================================================
-   BUTTONS
-   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -749,7 +721,6 @@ input, button, select, textarea {
   height: 17px;
 }
 
-/* Primary Blue Button */
 .btn-primary {
   background: linear-gradient(135deg, var(--primary-blue) 0%, #1D4ED8 100%);
   color: var(--white);
@@ -762,7 +733,6 @@ input, button, select, textarea {
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
 }
 
-/* Secondary Pink Button */
 .btn-pink {
   background: linear-gradient(135deg, var(--secondary-pink) 0%, #DB2777 100%);
   color: var(--white);
@@ -775,7 +745,6 @@ input, button, select, textarea {
   box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
 }
 
-/* Success Button */
 .btn-success {
   background-color: var(--success-green);
   color: var(--white);
@@ -786,7 +755,6 @@ input, button, select, textarea {
   color: var(--white);
 }
 
-/* Danger Button */
 .btn-danger {
   background-color: var(--danger-red);
   color: var(--white);
@@ -797,7 +765,6 @@ input, button, select, textarea {
   color: var(--white);
 }
 
-/* Light / Secondary Button */
 .btn-light {
   background-color: var(--white);
   border-color: var(--border-color);
@@ -855,9 +822,6 @@ input, button, select, textarea {
   justify-content: center;
 }
 
-/* ==========================================================================
-   BADGES & LABELS
-   ========================================================================== */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -904,9 +868,6 @@ input, button, select, textarea {
   color: var(--dark-navy);
 }
 
-/* ==========================================================================
-   FORMS & INPUTS
-   ========================================================================== */
 .form-group {
   margin-bottom: 18px;
 }
@@ -976,9 +937,6 @@ input, button, select, textarea {
   height: 18px;
 }
 
-/* ==========================================================================
-   TABLES
-   ========================================================================== */
 .table-responsive {
   width: 100%;
   overflow-x: auto;
@@ -1036,9 +994,6 @@ input, button, select, textarea {
   gap: 6px;
 }
 
-/* ==========================================================================
-   ALERTS & TOASTS
-   ========================================================================== */
 .alert {
   padding: 14px 18px;
   border-radius: var(--radius-md);
@@ -1088,9 +1043,6 @@ input, button, select, textarea {
   opacity: 1;
 }
 
-/* ==========================================================================
-   MODAL DIALOG
-   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -1181,9 +1133,6 @@ input, button, select, textarea {
   gap: 10px;
 }
 
-/* ==========================================================================
-   DROPDOWN MENU
-   ========================================================================== */
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -1228,9 +1177,6 @@ input, button, select, textarea {
   margin: 6px 0;
 }
 
-/* ==========================================================================
-   MEMBER CARD & RECEIPT PRINT STYLES
-   ========================================================================== */
 .id-card-preview {
   width: 360px;
   height: 220px;
@@ -1310,9 +1256,6 @@ input, button, select, textarea {
   color: #CBD5E1;
 }
 
-/* ==========================================================================
-   COLLAPSIBLE SIDEBAR & RESPONSIVENESS
-   ========================================================================== */
 body.sidebar-collapsed .app-sidebar {
   width: var(--sidebar-collapsed-width);
 }
@@ -1339,7 +1282,6 @@ body.sidebar-collapsed .app-main {
   width: calc(100% - var(--sidebar-collapsed-width));
 }
 
-/* MOBILE RESPONSIVE DRAWER */
 .sidebar-overlay {
   display: none;
   position: fixed;
@@ -1400,10 +1342,6 @@ body.sidebar-collapsed .app-main {
   }
 }
 
-
-/* ==========================================================================
-   SIPADJA EXTRA UTILITIES (Outline Buttons & Additional Badges)
-   ========================================================================== */
 .btn-outline {
   background-color: var(--white);
   color: var(--primary-blue);
