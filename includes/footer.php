@@ -1,8 +1,4 @@
 <?php
-/**
- * Footer Template
- * SIPADJA
- */
 ?>
     </div> <!-- /app-content -->
 
