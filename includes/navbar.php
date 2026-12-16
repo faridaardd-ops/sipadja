@@ -1,8 +1,4 @@
 <?php
-/**
- * Navbar Template
- * SIPADJA - Dilengkapi Pengalih Konteks Peran Ganda (Dual-Role Switcher)
- */
 $pageCategory = $pageCategory ?? 'Menu Utama';
 $pageTitle    = $pageTitle ?? 'Dashboard';
 $userRoles    = auth_roles();
