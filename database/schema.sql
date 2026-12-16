@@ -1,15 +1,6 @@
--- ============================================================
--- DATABASE SCHEMA: SIPADJA
--- Sistem Informasi Pengelolaan Administrasi Pengajaran dan
--- Jabatan Akademik Dosen
--- Total Tabel Utama: 31 Entitas + 8 Relasi Many-to-Many = 39 Tabel
--- (+ 1 Tabel Audit Aktivitas Sistem)
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS `db_sipadja` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `db_sipadja`;
 
--- User MySQL Khusus Aplikasi (Bukan Root)
 CREATE USER IF NOT EXISTS 'sipadja_user'@'localhost' IDENTIFIED BY 'Sipadja2026!';
 GRANT ALL PRIVILEGES ON `db_sipadja`.* TO 'sipadja_user'@'localhost';
 FLUSH PRIVILEGES;
@@ -59,7 +50,6 @@ DROP TABLE IF EXISTS `pengguna`;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 1. Pengguna
 CREATE TABLE `pengguna` (
   `id_pengguna` INT AUTO_INCREMENT PRIMARY KEY,
   `username` VARCHAR(50) NOT NULL UNIQUE,
@@ -72,14 +62,12 @@ CREATE TABLE `pengguna` (
   `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 2. Peran
 CREATE TABLE `peran` (
   `id_peran` INT AUTO_INCREMENT PRIMARY KEY,
   `nama_peran` VARCHAR(50) NOT NULL UNIQUE,
   `deskripsi_akses` TEXT NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 32. Relasi M:N memiliki_peran (Pengguna <-> Peran)
 CREATE TABLE `memiliki_peran` (
   `id_pengguna` INT NOT NULL,
   `id_peran` INT NOT NULL,
@@ -89,7 +77,6 @@ CREATE TABLE `memiliki_peran` (
   FOREIGN KEY (`id_peran`) REFERENCES `peran`(`id_peran`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 3. Dosen
 CREATE TABLE `dosen` (
   `nidn` VARCHAR(20) PRIMARY KEY,
   `id_pengguna` INT NOT NULL UNIQUE,
@@ -103,7 +90,6 @@ CREATE TABLE `dosen` (
   FOREIGN KEY (`id_pengguna`) REFERENCES `pengguna`(`id_pengguna`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 4. Kaprodi
 CREATE TABLE `kaprodi` (
   `id_kaprodi` INT AUTO_INCREMENT PRIMARY KEY,
   `nidn` VARCHAR(20) NOT NULL,
@@ -114,7 +100,6 @@ CREATE TABLE `kaprodi` (
   FOREIGN KEY (`nidn`) REFERENCES `dosen`(`nidn`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 5. Asisten Dosen
 CREATE TABLE `asisten_dosen` (
   `id_asdos` INT AUTO_INCREMENT PRIMARY KEY,
   `id_pengguna` INT NOT NULL UNIQUE,
@@ -125,14 +110,12 @@ CREATE TABLE `asisten_dosen` (
   FOREIGN KEY (`id_pengguna`) REFERENCES `pengguna`(`id_pengguna`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 6. Tahun Akademik
 CREATE TABLE `tahun_akademik` (
   `id_tahun` INT AUTO_INCREMENT PRIMARY KEY,
   `tahun_ajaran` VARCHAR(20) NOT NULL UNIQUE,
   `status_aktif` ENUM('aktif', 'nonaktif') NOT NULL DEFAULT 'nonaktif'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 7. Semester
 CREATE TABLE `semester` (
   `id_semester` INT AUTO_INCREMENT PRIMARY KEY,
   `id_tahun` INT NOT NULL,
@@ -143,7 +126,6 @@ CREATE TABLE `semester` (
   FOREIGN KEY (`id_tahun`) REFERENCES `tahun_akademik`(`id_tahun`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 8. Kurikulum
 CREATE TABLE `kurikulum` (
   `id_kurikulum` INT AUTO_INCREMENT PRIMARY KEY,
   `nama_kurikulum` VARCHAR(120) NOT NULL,
@@ -151,7 +133,6 @@ CREATE TABLE `kurikulum` (
   `status` ENUM('aktif', 'nonaktif') NOT NULL DEFAULT 'aktif'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 9. Mata Kuliah
 CREATE TABLE `mata_kuliah` (
   `kode_mk` VARCHAR(20) PRIMARY KEY,
   `id_kurikulum` INT NOT NULL,
@@ -162,7 +143,6 @@ CREATE TABLE `mata_kuliah` (
   FOREIGN KEY (`id_kurikulum`) REFERENCES `kurikulum`(`id_kurikulum`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 10. Capaian Pembelajaran
 CREATE TABLE `capaian_pembelajaran` (
   `id_cpmk` INT AUTO_INCREMENT PRIMARY KEY,
   `kode_cpmk` VARCHAR(25) NOT NULL UNIQUE,
@@ -170,7 +150,6 @@ CREATE TABLE `capaian_pembelajaran` (
   `kategori_cpl` VARCHAR(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 33. Relasi M:N memiliki_capaian (Mata Kuliah <-> Capaian Pembelajaran)
 CREATE TABLE `memiliki_capaian` (
   `kode_mk` VARCHAR(20) NOT NULL,
   `id_cpmk` INT NOT NULL,
@@ -179,7 +158,6 @@ CREATE TABLE `memiliki_capaian` (
   FOREIGN KEY (`id_cpmk`) REFERENCES `capaian_pembelajaran`(`id_cpmk`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 11. Ruangan
 CREATE TABLE `ruangan` (
   `kode_ruang` VARCHAR(20) PRIMARY KEY,
   `nama_ruang` VARCHAR(100) NOT NULL,
@@ -188,7 +166,6 @@ CREATE TABLE `ruangan` (
   `jenis_ruang` ENUM('Teori', 'Lab/Praktikum', 'Seminar') NOT NULL DEFAULT 'Teori'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 12. Kelas
 CREATE TABLE `kelas` (
   `id_kelas` INT AUTO_INCREMENT PRIMARY KEY,
   `kode_mk` VARCHAR(20) NOT NULL,
@@ -200,7 +177,6 @@ CREATE TABLE `kelas` (
   FOREIGN KEY (`id_semester`) REFERENCES `semester`(`id_semester`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 34. Relasi M:N mengampu (Dosen <-> Kelas)
 CREATE TABLE `mengampu` (
   `nidn` VARCHAR(20) NOT NULL,
   `id_kelas` INT NOT NULL,
@@ -210,7 +186,6 @@ CREATE TABLE `mengampu` (
   FOREIGN KEY (`id_kelas`) REFERENCES `kelas`(`id_kelas`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 35. Relasi M:N mendampingi (Asisten Dosen <-> Kelas)
 CREATE TABLE `mendampingi` (
   `id_asdos` INT NOT NULL,
   `id_kelas` INT NOT NULL,
@@ -220,7 +195,6 @@ CREATE TABLE `mendampingi` (
   FOREIGN KEY (`id_kelas`) REFERENCES `kelas`(`id_kelas`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 13. Jadwal Kelas
 CREATE TABLE `jadwal_kelas` (
   `id_jadwal` INT AUTO_INCREMENT PRIMARY KEY,
   `id_kelas` INT NOT NULL,
@@ -233,7 +207,6 @@ CREATE TABLE `jadwal_kelas` (
   FOREIGN KEY (`kode_ruang`) REFERENCES `ruangan`(`kode_ruang`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 14. Jadwal Asistensi
 CREATE TABLE `jadwal_asistensi` (
   `id_jadwal_asistensi` INT AUTO_INCREMENT PRIMARY KEY,
   `id_kelas` INT NOT NULL,
@@ -246,7 +219,6 @@ CREATE TABLE `jadwal_asistensi` (
   FOREIGN KEY (`id_asdos`) REFERENCES `asisten_dosen`(`id_asdos`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 15. RPS
 CREATE TABLE `rps` (
   `id_rps` INT AUTO_INCREMENT PRIMARY KEY,
   `id_kelas` INT NOT NULL,
@@ -258,7 +230,6 @@ CREATE TABLE `rps` (
   FOREIGN KEY (`nidn`) REFERENCES `dosen`(`nidn`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 16. RPS Mingguan
 CREATE TABLE `rps_mingguan` (
   `id_rps_mingguan` INT AUTO_INCREMENT PRIMARY KEY,
   `id_rps` INT NOT NULL,
@@ -268,7 +239,6 @@ CREATE TABLE `rps_mingguan` (
   FOREIGN KEY (`id_rps`) REFERENCES `rps`(`id_rps`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 17. Pertemuan Kuliah
 CREATE TABLE `pertemuan_kuliah` (
   `id_pertemuan` INT AUTO_INCREMENT PRIMARY KEY,
   `id_kelas` INT NOT NULL,
@@ -279,7 +249,6 @@ CREATE TABLE `pertemuan_kuliah` (
   FOREIGN KEY (`id_kelas`) REFERENCES `kelas`(`id_kelas`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 18. Jurnal Asistensi
 CREATE TABLE `jurnal_asistensi` (
   `id_jurnal` INT AUTO_INCREMENT PRIMARY KEY,
   `id_jadwal_asistensi` INT NOT NULL,
@@ -290,7 +259,6 @@ CREATE TABLE `jurnal_asistensi` (
   FOREIGN KEY (`id_jadwal_asistensi`) REFERENCES `jadwal_asistensi`(`id_jadwal_asistensi`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 19. Komponen Nilai
 CREATE TABLE `komponen_nilai` (
   `id_komponen` INT AUTO_INCREMENT PRIMARY KEY,
   `id_kelas` INT NOT NULL,
@@ -299,7 +267,6 @@ CREATE TABLE `komponen_nilai` (
   FOREIGN KEY (`id_kelas`) REFERENCES `kelas`(`id_kelas`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 20. Rekap Nilai Kelas
 CREATE TABLE `rekap_nilai_kelas` (
   `id_rekap_nilai` INT AUTO_INCREMENT PRIMARY KEY,
   `id_kelas` INT NOT NULL,
@@ -309,7 +276,6 @@ CREATE TABLE `rekap_nilai_kelas` (
   FOREIGN KEY (`id_kelas`) REFERENCES `kelas`(`id_kelas`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 21. Penelitian
 CREATE TABLE `penelitian` (
   `id_penelitian` INT AUTO_INCREMENT PRIMARY KEY,
   `judul_penelitian` VARCHAR(255) NOT NULL,
@@ -318,7 +284,6 @@ CREATE TABLE `penelitian` (
   `tahun_pelaksanaan` YEAR NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 36. Relasi M:N terlibat_penelitian (Dosen <-> Penelitian)
 CREATE TABLE `terlibat_penelitian` (
   `nidn` VARCHAR(20) NOT NULL,
   `id_penelitian` INT NOT NULL,
@@ -328,7 +293,6 @@ CREATE TABLE `terlibat_penelitian` (
   FOREIGN KEY (`id_penelitian`) REFERENCES `penelitian`(`id_penelitian`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 22. Artikel Jurnal
 CREATE TABLE `artikel_jurnal` (
   `id_artikel` INT AUTO_INCREMENT PRIMARY KEY,
   `judul_artikel` VARCHAR(255) NOT NULL,
@@ -338,7 +302,6 @@ CREATE TABLE `artikel_jurnal` (
   `status_publikasi` ENUM('Draft', 'Submitted', 'Accepted', 'Published') NOT NULL DEFAULT 'Published'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 37. Relasi M:N menulis (Dosen <-> Artikel Jurnal)
 CREATE TABLE `menulis` (
   `nidn` VARCHAR(20) NOT NULL,
   `id_artikel` INT NOT NULL,
@@ -348,7 +311,6 @@ CREATE TABLE `menulis` (
   FOREIGN KEY (`id_artikel`) REFERENCES `artikel_jurnal`(`id_artikel`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 23. Pembimbingan
 CREATE TABLE `pembimbingan` (
   `id_pembimbingan` INT AUTO_INCREMENT PRIMARY KEY,
   `jenis_bimbingan` ENUM('Skripsi', 'Tesis', 'PKM/Lomba', 'Akademik') NOT NULL,
@@ -357,7 +319,6 @@ CREATE TABLE `pembimbingan` (
   `tanggal_kegiatan` DATE NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 38. Relasi M:N melakukan_pembimbingan (Dosen <-> Pembimbingan)
 CREATE TABLE `melakukan_pembimbingan` (
   `nidn` VARCHAR(20) NOT NULL,
   `id_pembimbingan` INT NOT NULL,
@@ -367,7 +328,6 @@ CREATE TABLE `melakukan_pembimbingan` (
   FOREIGN KEY (`id_pembimbingan`) REFERENCES `pembimbingan`(`id_pembimbingan`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 24. Jenis Dokumen Bukti
 CREATE TABLE `jenis_dokumen_bukti` (
   `id_jenis_dokumen` INT AUTO_INCREMENT PRIMARY KEY,
   `nama_jenis` VARCHAR(120) NOT NULL UNIQUE,
@@ -375,7 +335,6 @@ CREATE TABLE `jenis_dokumen_bukti` (
   `wajib_verif` TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 25. Dokumen Bukti
 CREATE TABLE `dokumen_bukti` (
   `id_dokumen` INT AUTO_INCREMENT PRIMARY KEY,
   `id_jenis_dokumen` INT NOT NULL,
@@ -389,7 +348,6 @@ CREATE TABLE `dokumen_bukti` (
   FOREIGN KEY (`nidn`) REFERENCES `dosen`(`nidn`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 26. Verifikasi Bukti
 CREATE TABLE `verifikasi_bukti` (
   `id_verifikasi` INT AUTO_INCREMENT PRIMARY KEY,
   `id_dokumen` INT NOT NULL,
@@ -401,7 +359,6 @@ CREATE TABLE `verifikasi_bukti` (
   FOREIGN KEY (`id_pengguna`) REFERENCES `pengguna`(`id_pengguna`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 27. Butir Pelaporan
 CREATE TABLE `butir_pelaporan` (
   `id_butir` INT AUTO_INCREMENT PRIMARY KEY,
   `kode_butir` VARCHAR(30) NOT NULL UNIQUE,
@@ -410,7 +367,6 @@ CREATE TABLE `butir_pelaporan` (
   `bobot_sks` DECIMAL(5,2) NOT NULL DEFAULT 1.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 28. Rekap Pelaporan
 CREATE TABLE `rekap_pelaporan` (
   `id_rekap` INT AUTO_INCREMENT PRIMARY KEY,
   `nidn` VARCHAR(20) NOT NULL,
@@ -423,7 +379,6 @@ CREATE TABLE `rekap_pelaporan` (
   FOREIGN KEY (`id_semester`) REFERENCES `semester`(`id_semester`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 39. Relasi M:N dipetakan_ke (Dokumen Bukti <-> Butir Pelaporan)
 CREATE TABLE `dipetakan_ke` (
   `id_dokumen` INT NOT NULL,
   `id_butir` INT NOT NULL,
@@ -435,7 +390,6 @@ CREATE TABLE `dipetakan_ke` (
   FOREIGN KEY (`id_rekap`) REFERENCES `rekap_pelaporan`(`id_rekap`) ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 29. Aspek Jabatan
 CREATE TABLE `aspek_jabatan` (
   `id_aspek` INT AUTO_INCREMENT PRIMARY KEY,
   `kode_aspek` VARCHAR(30) NOT NULL UNIQUE,
@@ -444,7 +398,6 @@ CREATE TABLE `aspek_jabatan` (
   `syarat_minimal` VARCHAR(150) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 30. Evaluasi Kenaikan Jabatan
 CREATE TABLE `evaluasi_kenaikan_jabatan` (
   `id_evaluasi` INT AUTO_INCREMENT PRIMARY KEY,
   `nidn` VARCHAR(20) NOT NULL,
@@ -458,7 +411,6 @@ CREATE TABLE `evaluasi_kenaikan_jabatan` (
   FOREIGN KEY (`id_kaprodi`) REFERENCES `kaprodi`(`id_kaprodi`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 31. Pemenuhan Aspek Dosen
 CREATE TABLE `pemenuhan_aspek_dosen` (
   `id_pemenuhan` INT AUTO_INCREMENT PRIMARY KEY,
   `nidn` VARCHAR(20) NOT NULL,
@@ -472,7 +424,6 @@ CREATE TABLE `pemenuhan_aspek_dosen` (
   FOREIGN KEY (`id_evaluasi`) REFERENCES `evaluasi_kenaikan_jabatan`(`id_evaluasi`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 40. Tabel Audit Trail Aktivitas Sistem
 CREATE TABLE `aktivitas` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `id_pengguna` INT DEFAULT NULL,
@@ -486,11 +437,6 @@ CREATE TABLE `aktivitas` (
   FOREIGN KEY (`id_pengguna`) REFERENCES `pengguna`(`id_pengguna`) ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ============================================================
--- VIEWS, TRIGGERS & STORED PROCEDURES (NILAI TAMBAH)
--- ============================================================
-
--- View 1: Rekap Beban Mengajar Dosen per Kelas & Semester
 CREATE OR REPLACE VIEW `v_rekap_beban_mengajar` AS
 SELECT 
     d.nidn,
@@ -514,7 +460,6 @@ JOIN tahun_akademik ta ON s.id_tahun = ta.id_tahun
 LEFT JOIN pertemuan_kuliah pk ON k.id_kelas = pk.id_kelas
 GROUP BY d.nidn, d.nama_dosen, d.jabatan_fungsional, mk.kode_mk, mk.nama_mk, k.id_kelas, k.nama_kelas, ta.tahun_ajaran, s.jenis_semester, mg.peran_pengampu;
 
--- View 2: Status Verifikasi Dokumen Bukti Dosen
 CREATE OR REPLACE VIEW `v_status_verifikasi_dokumen` AS
 SELECT
     db.id_dokumen,
@@ -536,7 +481,6 @@ JOIN dosen d ON db.nidn = d.nidn
 LEFT JOIN verifikasi_bukti vb ON db.id_dokumen = vb.id_dokumen
 LEFT JOIN pengguna p ON vb.id_pengguna = p.id_pengguna;
 
--- View 3: Kesiapan Kenaikan Jabatan Akademik Dosen
 CREATE OR REPLACE VIEW `v_kesiapan_jabatan_dosen` AS
 SELECT
     ekj.id_evaluasi,
@@ -558,7 +502,6 @@ GROUP BY ekj.id_evaluasi, d.nidn, d.nama_dosen, d.jabatan_fungsional, d.golongan
 
 DELIMITER $$
 
--- Trigger 1: Otomatis update total_sks_kegiatan pada rekap_pelaporan saat pemetaan dokumen ditambah
 CREATE TRIGGER `trg_after_insert_dipetakan_ke`
 AFTER INSERT ON `dipetakan_ke`
 FOR EACH ROW
@@ -575,7 +518,6 @@ BEGIN
     END IF;
 END$$
 
--- Trigger 2: Otomatis hitung ulang total_sks_kegiatan saat pemetaan dokumen dihapus
 CREATE TRIGGER `trg_after_delete_dipetakan_ke`
 AFTER DELETE ON `dipetakan_ke`
 FOR EACH ROW
@@ -592,7 +534,6 @@ BEGIN
     END IF;
 END$$
 
--- Trigger 3: Set tgl_verif otomatis jika status bukan Menunggu
 CREATE TRIGGER `trg_before_update_verifikasi`
 BEFORE UPDATE ON `verifikasi_bukti`
 FOR EACH ROW
@@ -602,7 +543,6 @@ BEGIN
     END IF;
 END$$
 
--- Stored Procedure 1: Hitung ulang total SKS pada Rekap Pelaporan
 CREATE PROCEDURE `sp_hitung_rekap_pelaporan`(IN p_nidn VARCHAR(20), IN p_id_semester INT)
 BEGIN
     DECLARE v_total DECIMAL(6,2) DEFAULT 0.00;
@@ -618,7 +558,6 @@ BEGIN
     WHERE `nidn` = p_nidn AND `id_semester` = p_id_semester;
 END$$
 
--- Stored Procedure 2: Evaluasi kelayakan kenaikan jabatan dosen berdasarkan pemenuhan aspek
 CREATE PROCEDURE `sp_evaluasi_kelayakan_dosen`(IN p_id_evaluasi INT)
 BEGIN
     DECLARE v_belum INT DEFAULT 0;
@@ -646,9 +585,6 @@ END$$
 
 DELIMITER ;
 
--- ============================================================
--- SEED DATA LENGKAP (39 TABEL + AKTIVITAS)
--- ============================================================
 INSERT INTO `pengguna` (`id_pengguna`, `username`, `email`, `password`, `nama_lengkap`, `status_aktif`) VALUES
 (1, 'admin', 'admin.prodi@upi.edu', '$2b$12$tbeMJP1M1fDGvSkAgNIrK.DZ1foMpfnmVrj5NBb/IS83LbT6CAP4q', 'Rina Marlina, S.Kom.', 'aktif'),
 (2, 'kaprodi', 'kaprodi.ilkom@upi.edu', '$2b$12$aC1m4V.AeHnW74cxePLWneXNBVZelKZMPMObezhWpV9g4A3KUxn0O', 'Dr. Budi Hartono, M.Kom.', 'aktif'),
