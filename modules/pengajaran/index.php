@@ -35,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// Kelas yang tersedia sesuai peran
 if ($role === 'Dosen' && $nidn) {
     $stmtK = $db->prepare("SELECT k.id_kelas, k.nama_kelas, mk.kode_mk, mk.nama_mk FROM kelas k JOIN mata_kuliah mk ON k.kode_mk = mk.kode_mk JOIN mengampu m ON k.id_kelas = m.id_kelas WHERE m.nidn = :n");
     $stmtK->execute(['n' => $nidn]);
@@ -135,7 +134,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modals -->
 <div class="modal-backdrop" id="modalTambahRps">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Buat Dokumen RPS</h3><button type="button" class="modal-close" onclick="closeModal('modalTambahRps')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="tambah_rps">
