@@ -75,7 +75,6 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<!-- Penelitian -->
 <div class="card" style="margin-bottom: 24px;">
     <div class="card-header">
         <div><div class="card-title"><i data-lucide="microscope"></i><span>Kegiatan Penelitian</span></div><div class="card-subtitle">Daftar kegiatan penelitian dan tim peneliti dosen</div></div>
@@ -100,7 +99,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Artikel Jurnal -->
 <div class="card" style="margin-bottom: 24px;">
     <div class="card-header">
         <div><div class="card-title"><i data-lucide="newspaper"></i><span>Publikasi Artikel Jurnal</span></div><div class="card-subtitle">Daftar publikasi artikel jurnal ilmiah dosen</div></div>
@@ -126,7 +124,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Pembimbingan -->
 <div class="card">
     <div class="card-header">
         <div><div class="card-title"><i data-lucide="users"></i><span>Pembimbingan Mahasiswa</span></div><div class="card-subtitle">Daftar kegiatan pembimbingan skripsi, tesis, lomba, dan akademik</div></div>
@@ -151,7 +148,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modals -->
 <div class="modal-backdrop" id="modalPenelitian">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Tambah Penelitian</h3><button type="button" class="modal-close" onclick="closeModal('modalPenelitian')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="tambah_penelitian">
