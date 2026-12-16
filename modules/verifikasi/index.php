@@ -161,7 +161,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modal Verifikasi -->
 <div class="modal-backdrop" id="modalVerif">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Verifikasi Dokumen Bukti</h3><button type="button" class="modal-close" onclick="closeModal('modalVerif')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="verifikasi">
