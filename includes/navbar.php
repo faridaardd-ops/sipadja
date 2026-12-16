@@ -23,7 +23,6 @@ $currentUser = $currentUser ?? auth_user();
 
         <div class="navbar-right">
             <?php if (count($userRoles) > 1): ?>
-            <!-- Dual-Role Context Switcher (Kaprodi <-> Dosen) -->
             <div style="display: flex; align-items: center; gap: 6px; background: var(--light-blue); border: 1px solid #BFDBFE; padding: 4px 10px; border-radius: 24px;">
                 <i data-lucide="repeat" style="width: 14px; height: 14px; color: var(--primary-blue);"></i>
                 <span style="font-size: 0.75rem; color: var(--text-secondary);">Peran:</span>
