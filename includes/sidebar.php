@@ -1,8 +1,4 @@
 <?php
-/**
- * Sidebar Navigation Template
- * SIPADJA - Disesuaikan per Hak Akses Peran (Admin Prodi, Dosen, Asisten Dosen, Kaprodi)
- */
 $db = getDB();
 $role = active_role();
 $nidn = $currentUser['nidn'] ?? null;
