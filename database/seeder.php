@@ -1,8 +1,4 @@
 <?php
-/**
- * Password Seeder / Verifier SIPADJA
- * Jalankan jika ingin memperbarui hash bcrypt menggunakan PHP native: php database/seeder.php
- */
 require_once __DIR__ . '/../config/database.php';
 
 $pdo = getDB();
