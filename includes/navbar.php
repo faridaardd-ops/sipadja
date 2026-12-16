@@ -3,6 +3,7 @@ $pageCategory = $pageCategory ?? 'Menu Utama';
 $pageTitle    = $pageTitle ?? 'Dashboard';
 $userRoles    = auth_roles();
 $activeRole   = active_role();
+$currentUser = $currentUser ?? auth_user();
 ?>
 <div class="app-main">
     <header class="app-navbar">
