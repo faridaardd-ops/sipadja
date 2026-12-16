@@ -1,9 +1,4 @@
 <?php
-/**
- * Database Configuration
- * SIPADJA - Sistem Informasi Pengelolaan Administrasi Pengajaran dan Jabatan Akademik Dosen
- * Menggunakan user MySQL khusus (bukan root) sesuai ketentuan basis data.
- */
 
 define('DB_HOST', 'localhost');
 define('DB_USER', 'sipadja_user');
