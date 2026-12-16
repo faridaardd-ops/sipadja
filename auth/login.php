@@ -25,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($user['status_aktif'] !== 'aktif') {
                 $error = 'Akun Anda dinonaktifkan oleh Admin Prodi. Silakan hubungi administrator.';
             } else {
-                // Ambil seluruh peran pengguna dari relasi M:N memiliki_peran
                 $stmtRoles = $db->prepare("
                     SELECT p.nama_peran
                     FROM memiliki_peran mp
@@ -38,8 +37,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (empty($roles)) {
                     $roles = ['Dosen'];
                 }
-
-                // Ambil profil dosen / kaprodi / asdos jika ada
                 $stmtDosen = $db->prepare("SELECT nidn FROM dosen WHERE id_pengguna = :uid LIMIT 1");
                 $stmtDosen->execute(['uid' => $user['id_pengguna']]);
                 $nidn = $stmtDosen->fetchColumn() ?: null;
@@ -160,7 +157,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 
-    <!-- Demo Fast Login Helper -->
     <div class="demo-box">
         <div class="demo-title">
             <i data-lucide="sparkles" style="width: 14px; height: 14px; color: var(--secondary-pink);"></i>
