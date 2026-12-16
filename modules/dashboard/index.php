@@ -11,7 +11,6 @@ $role = active_role();
 $nidn = $_SESSION['user_nidn'] ?? null;
 $idAsdos = $_SESSION['user_id_asdos'] ?? null;
 
-// Stat queries based on role
 if ($role === 'Dosen' && $nidn) {
     $stmt = $db->prepare("SELECT COUNT(*) FROM mengampu WHERE nidn = :n");
     $stmt->execute(['n' => $nidn]);
@@ -52,7 +51,6 @@ if ($role === 'Dosen' && $nidn) {
     $stat4 = ['label' => 'Dosen Layak Naik Jabatan', 'val' => (int)$db->query("SELECT COUNT(*) FROM evaluasi_kenaikan_jabatan WHERE status_kelayakan = 'Layak'")->fetchColumn(), 'unit' => 'Dosen', 'meta' => (int)$db->query("SELECT COUNT(*) FROM evaluasi_kenaikan_jabatan WHERE status_kelayakan <> 'Layak'")->fetchColumn() . ' Perlu tindak lanjut', 'icon' => 'trending-up', 'color' => 'orange'];
 }
 
-// Chart 1: Distribusi Dokumen Bukti per Kategori
 $katDok = $db->query("
     SELECT jdb.kategori, COUNT(db.id_dokumen) as total
     FROM jenis_dokumen_bukti jdb
@@ -63,7 +61,6 @@ $katDok = $db->query("
 $katLabels = array_column($katDok, 'kategori');
 $katTotals = array_map('intval', array_column($katDok, 'total'));
 
-// Chart 2: Status Verifikasi Dokumen
 $verData = $db->query("
     SELECT status_verif, COUNT(*) as total
     FROM verifikasi_bukti
@@ -72,7 +69,6 @@ $verData = $db->query("
 $verLabels = array_column($verData, 'status_verif');
 $verTotals = array_map('intval', array_column($verData, 'total'));
 
-// Kesiapan Jabatan (from View v_kesiapan_jabatan_dosen)
 if ($role === 'Dosen' && $nidn) {
     $stmtEval = $db->prepare("SELECT * FROM v_kesiapan_jabatan_dosen WHERE nidn = :n");
     $stmtEval->execute(['n' => $nidn]);
@@ -81,7 +77,6 @@ if ($role === 'Dosen' && $nidn) {
     $evaluasiList = $db->query("SELECT * FROM v_kesiapan_jabatan_dosen ORDER BY FIELD(status_kelayakan, 'Perlu Tindak Lanjut', 'Belum Layak', 'Layak')")->fetchAll();
 }
 
-// Recent Activities
 $recentActivities = $db->query("SELECT * FROM aktivitas ORDER BY id DESC LIMIT 6")->fetchAll();
 
 require_once __DIR__ . '/../../includes/header.php';
@@ -89,7 +84,6 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
-<!-- STATS GRID -->
 <div class="stats-grid">
     <?php foreach ([$stat1, $stat2, $stat3, $stat4] as $st): ?>
     <div class="stat-card <?= $st['color'] ?>">
@@ -108,7 +102,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     <?php endforeach; ?>
 </div>
 
-<!-- CHARTS ROW -->
 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px;">
     <div class="card">
         <div class="card-header">
@@ -135,7 +128,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- BOTTOM ROW: Kesiapan Jabatan & Pengingat Kaprodi + Aktivitas Terbaru -->
 <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px;">
     <div class="card">
         <div class="card-header">
