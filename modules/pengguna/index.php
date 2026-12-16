@@ -149,7 +149,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modals -->
 <div class="modal-backdrop" id="modalTambahUser">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Tambah Pengguna Baru</h3><button type="button" class="modal-close" onclick="closeModal('modalTambahUser')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="tambah_pengguna">
