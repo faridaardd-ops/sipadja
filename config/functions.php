@@ -1,8 +1,4 @@
 <?php
-/**
- * Helper Functions & Role-Based Access Control (RBAC + Dual-Role Switcher)
- * SIPADJA
- */
 
 function sanitize($data) {
     if (is_array($data)) {
