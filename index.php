@@ -1,8 +1,4 @@
 <?php
-/**
- * Root Index Router
- * SIPADJA
- */
 require_once __DIR__ . '/config/app.php';
 
 if (auth_check()) {
