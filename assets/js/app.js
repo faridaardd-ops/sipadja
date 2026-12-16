@@ -1,15 +1,8 @@
-/**
- * SISTEM INFORMASI PERPUSTAKAAN - JAVASCRIPT
- * Modern UI/UX Interactions & Utilities
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize Lucide Icons
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
     }
 
-    // 2. Desktop Sidebar Toggle
     const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
     const isSidebarCollapsed = localStorage.getItem('sidebar_collapsed') === 'true';
 
@@ -28,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Mobile Sidebar Drawer Toggle
     const mobileNavToggle = document.getElementById('mobileNavToggle');
     const sidebarOverlay = document.getElementById('sidebarOverlay');
 
@@ -44,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. User Profile Dropdown Toggle
     const userMenuBtn = document.getElementById('userProfileTrigger');
     const userDropdown = document.getElementById('userProfileDropdown');
 
@@ -61,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Auto dismiss alerts after 5 seconds
     const alerts = document.querySelectorAll('.alert');
     alerts.forEach(alert => {
         const dismissBtn = alert.querySelector('.alert-dismiss');
@@ -78,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 5000);
     });
 
-    // 6. Generic Table Search Filter (Client-side real-time filtering)
     const tableSearchInputs = document.querySelectorAll('[data-table-search]');
     tableSearchInputs.forEach(input => {
         const targetTableId = input.getAttribute('data-table-search');
@@ -100,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 7. Re-initialize Lucide after any dynamic DOM update
     window.refreshIcons = function() {
         if (typeof lucide !== 'undefined') {
             lucide.createIcons();
@@ -108,9 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 });
 
-/**
- * Open Modal helper
- */
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
@@ -122,9 +107,6 @@ function openModal(modalId) {
     }
 }
 
-/**
- * Close Modal helper
- */
 function closeModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
