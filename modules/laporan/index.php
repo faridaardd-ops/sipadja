@@ -11,7 +11,6 @@ $jenisLaporan = $_GET['jenis'] ?? 'beban_mengajar';
 $results = [];
 
 if ($jenisLaporan === 'beban_mengajar') {
-    // Laporan 1: JOIN + COUNT + SUM (Beban Mengajar & Realisasi Pertemuan per Dosen)
     $results = $db->query("
         SELECT d.nidn, d.nama_dosen, d.jabatan_fungsional,
                COUNT(DISTINCT k.id_kelas) AS jumlah_kelas,
@@ -26,7 +25,6 @@ if ($jenisLaporan === 'beban_mengajar') {
         ORDER BY total_sks_ajar DESC
     ")->fetchAll();
 } elseif ($jenisLaporan === 'verifikasi_dokumen') {
-    // Laporan 2: JOIN + COUNT + SUM CASE (Rekap Verifikasi Dokumen Bukti & Bobot SKS per Dosen)
     $results = $db->query("
         SELECT d.nidn, d.nama_dosen,
                COUNT(DISTINCT db.id_dokumen) AS total_dokumen,
@@ -42,7 +40,6 @@ if ($jenisLaporan === 'beban_mengajar') {
         ORDER BY total_dokumen DESC
     ")->fetchAll();
 } elseif ($jenisLaporan === 'kelayakan_jabatan') {
-    // Laporan 3: JOIN + COUNT + SUM (Kesiapan Kenaikan Jabatan Akademik Dosen)
     $results = $db->query("
         SELECT d.nidn, d.nama_dosen, d.jabatan_fungsional, d.golongan,
                ekj.target_golongan_jabatan, ekj.status_kelayakan, ekj.status_usulan,
@@ -55,7 +52,6 @@ if ($jenisLaporan === 'beban_mengajar') {
         ORDER BY aspek_terpenuhi DESC
     ")->fetchAll();
 } elseif ($jenisLaporan === 'nilai_kelas') {
-    // Laporan 4: JOIN + AVG + SUM (Rekapitulasi Nilai & Kelulusan per Mata Kuliah)
     $results = $db->query("
         SELECT mk.kode_mk, mk.nama_mk,
                COUNT(rnk.id_rekap_nilai) AS jumlah_kelas_dinilai,
@@ -68,7 +64,6 @@ if ($jenisLaporan === 'beban_mengajar') {
         ORDER BY rata_rata_keseluruhan DESC
     ")->fetchAll();
 } else {
-    // Laporan 5: JOIN + COUNT (Rekapitulasi Tridharma Dosen: Penelitian, Artikel, Pembimbingan)
     $results = $db->query("
         SELECT d.nidn, d.nama_dosen,
                COUNT(DISTINCT tp.id_penelitian) AS jml_penelitian,
