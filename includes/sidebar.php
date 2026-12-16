@@ -1,5 +1,8 @@
 <?php
 $db = getDB();
+$currentUser = $currentUser ?? auth_user();
+$currentMenu = $currentMenu ?? 'dashboard';
+$activeRole = $activeRole ?? active_role();
 $role = active_role();
 $nidn = $currentUser['nidn'] ?? null;
 
@@ -31,7 +34,6 @@ try {
     </div>
 
     <nav class="sidebar-nav">
-        <!-- MENU UTAMA -->
         <div class="nav-group">
             <div class="nav-header">MENU UTAMA</div>
             <ul class="nav-list">
@@ -45,7 +47,6 @@ try {
         </div>
 
         <?php if ($role === 'Admin Prodi'): ?>
-        <!-- DATA MASTER AKADEMIK (Admin Prodi) -->
         <div class="nav-group">
             <div class="nav-header">DATA MASTER AKADEMIK</div>
             <ul class="nav-list">
@@ -77,7 +78,6 @@ try {
         </div>
         <?php endif; ?>
 
-        <!-- PENGAJARAN & ASISTENSI -->
         <?php if (in_array($role, ['Admin Prodi', 'Dosen', 'Asisten Dosen'])): ?>
         <div class="nav-group">
             <div class="nav-header">PENGAJARAN &amp; ASISTENSI</div>
@@ -109,7 +109,6 @@ try {
         </div>
         <?php endif; ?>
 
-        <!-- TRIDHARMA & BUKTI -->
         <?php if (in_array($role, ['Admin Prodi', 'Dosen', 'Kaprodi'])): ?>
         <div class="nav-group">
             <div class="nav-header">TRIDHARMA &amp; JABATAN</div>
@@ -152,7 +151,6 @@ try {
         </div>
         <?php endif; ?>
 
-        <!-- LAPORAN & PENGATURAN -->
         <div class="nav-group">
             <div class="nav-header">MANAJEMEN &amp; PENGATURAN</div>
             <ul class="nav-list">
