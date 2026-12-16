@@ -122,7 +122,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modal Evaluasi -->
 <div class="modal-backdrop" id="modalEval">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Evaluasi &amp; Pengingat Kaprodi</h3><button type="button" class="modal-close" onclick="closeModal('modalEval')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="update_evaluasi">
@@ -144,7 +143,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
     </div>
 </div>
 
-<!-- Modal Pemenuhan -->
 <div class="modal-backdrop" id="modalPemenuhan">
     <div class="modal-dialog"><div class="modal-header"><h3 class="modal-title">Ubah Pemenuhan Aspek</h3><button type="button" class="modal-close" onclick="closeModal('modalPemenuhan')">&times;</button></div>
         <form method="POST"><input type="hidden" name="action" value="update_pemenuhan">
